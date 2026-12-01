@@ -16,6 +16,7 @@ void main() {
 
       final firstLoad = await repository.getPlanets();
       expect(firstLoad.single.name, 'Tatooine');
+      expect(firstLoad.single.url, 'https://swapi.dev/api/planets/1/');
       await repository.getPlanets();
       expect(service.calls, 1);
 
@@ -23,6 +24,7 @@ void main() {
       final newRepositoryInstance = PlanetRepository(service);
       final diskLoad = await newRepositoryInstance.getPlanets();
       expect(diskLoad.single.name, 'Tatooine');
+      expect(diskLoad.single.url, 'https://swapi.dev/api/planets/1/');
       expect(service.calls, 1);
 
       // Refresh explícito deve ignorar o cache e buscar novamente na API
@@ -66,6 +68,7 @@ class _FakePlanetService implements PlanetService {
         'population': '200000',
         'residents': <String>[],
         'films': <String>[],
+        'url': 'https://swapi.dev/api/planets/1/',
       },
     ];
   }

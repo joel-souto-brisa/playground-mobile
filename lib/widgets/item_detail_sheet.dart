@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/core/favorite_ids.dart';
 import 'package:flutter_application_1/models/films_model.dart';
 import 'package:flutter_application_1/models/person_model.dart';
 import 'package:flutter_application_1/models/planet_model.dart';
@@ -10,7 +11,7 @@ void showPersonDetails(BuildContext context, Person person) {
     eyebrow: 'DOSSIÊ DE PERSONAGEM',
     title: person.name,
     icon: Icons.person,
-    favoriteId: 'person:${person.name}',
+    favoriteId: FavoriteIds.forPerson(person),
     specs: [
       _SpecItem('Altura', _formatMetric(person.height, 'cm')),
       _SpecItem('Massa', _formatMetric(person.mass, 'kg')),
@@ -43,7 +44,7 @@ void showPlanetDetails(BuildContext context, Planet planet) {
     eyebrow: 'REGISTRO PLANETÁRIO',
     title: planet.name,
     icon: Icons.public,
-    favoriteId: 'planet:${planet.name}',
+    favoriteId: FavoriteIds.forPlanet(planet),
     specs: [
       _SpecItem('Clima', planet.climate),
       _SpecItem('Terreno', planet.terrain),
@@ -76,7 +77,7 @@ void showFilmDetails(BuildContext context, Film film) {
     eyebrow: 'EPISÓDIO ${film.episodeId}',
     title: film.title,
     icon: Icons.movie,
-    favoriteId: 'film:${film.episodeId}',
+    favoriteId: FavoriteIds.forFilm(film),
     openingCrawl: cleanCrawl,
     specs: [
       _SpecItem('Diretor', film.director),

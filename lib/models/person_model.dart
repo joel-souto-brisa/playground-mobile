@@ -13,6 +13,7 @@ class Person {
     required this.species,
     required this.vehicles,
     required this.starships,
+    required this.url,
   });
 
   final String name;
@@ -28,6 +29,7 @@ class Person {
   final List<String> species;
   final List<String> vehicles;
   final List<String> starships;
+  final String url;
 
   factory Person.fromJson(Map<String, dynamic> json) {
     return Person(
@@ -44,6 +46,7 @@ class Person {
       species: List<String>.from(json['species'] as List),
       vehicles: List<String>.from(json['vehicles'] as List),
       starships: List<String>.from(json['starships'] as List),
+      url: (json['url'] as String?) ?? '',
     );
   }
 
@@ -62,6 +65,7 @@ class Person {
       'species': species,
       'vehicles': vehicles,
       'starships': starships,
+      'url': url,
     };
   }
 }

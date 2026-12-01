@@ -11,6 +11,7 @@ class Planet {
     required this.population,
     required this.residents,
     required this.films,
+    required this.url,
   });
 
   final String name;
@@ -24,6 +25,7 @@ class Planet {
   final String population;
   final List<String> residents;
   final List<String> films;
+  final String url;
 
   factory Planet.fromJson(Map<String, dynamic> json) {
     return Planet(
@@ -38,6 +40,7 @@ class Planet {
       population: json['population'] as String,
       residents: List<String>.from(json['residents'] as List),
       films: List<String>.from(json['films'] as List),
+      url: (json['url'] as String?) ?? '',
     );
   }
 
@@ -54,6 +57,7 @@ class Planet {
       'population': population,
       'residents': residents,
       'films': films,
+      'url': url,
     };
   }
 }

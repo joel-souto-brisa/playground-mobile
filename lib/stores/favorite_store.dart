@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_application_1/core/favorite_ids.dart';
 import 'package:flutter_application_1/models/films_model.dart';
 import 'package:flutter_application_1/models/person_model.dart';
 import 'package:flutter_application_1/models/planet_model.dart';
@@ -78,13 +79,13 @@ abstract class _FavoriteStore with Store {
       favoriteStatus = {...favoriteStatus, itemId: isFavorite};
       if (!isFavorite) {
         favoritePeople = favoritePeople
-            .where((person) => itemId != 'person:${person.name}')
+            .where((person) => itemId != FavoriteIds.forPerson(person))
             .toList();
         favoritePlanets = favoritePlanets
-            .where((planet) => itemId != 'planet:${planet.name}')
+            .where((planet) => itemId != FavoriteIds.forPlanet(planet))
             .toList();
         favoriteFilms = favoriteFilms
-            .where((film) => itemId != 'film:${film.episodeId}')
+            .where((film) => itemId != FavoriteIds.forFilm(film))
             .toList();
       }
       return isFavorite;
@@ -102,13 +103,13 @@ abstract class _FavoriteStore with Store {
       await _favoriteRepository.removeFavorite(itemId);
       favoriteStatus = {...favoriteStatus, itemId: false};
       favoritePeople = favoritePeople
-          .where((person) => itemId != 'person:${person.name}')
+          .where((person) => itemId != FavoriteIds.forPerson(person))
           .toList();
       favoritePlanets = favoritePlanets
-          .where((planet) => itemId != 'planet:${planet.name}')
+          .where((planet) => itemId != FavoriteIds.forPlanet(planet))
           .toList();
       favoriteFilms = favoriteFilms
-          .where((film) => itemId != 'film:${film.episodeId}')
+          .where((film) => itemId != FavoriteIds.forFilm(film))
           .toList();
       return true;
     } on Exception catch (error) {

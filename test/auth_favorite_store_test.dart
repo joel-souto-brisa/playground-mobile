@@ -1,3 +1,5 @@
+import 'package:flutter_application_1/core/favorite_ids.dart';
+import 'package:flutter_application_1/models/person_model.dart';
 import 'package:flutter_application_1/repository/favorite_repository.dart';
 import 'package:flutter_application_1/repository/films_repository.dart';
 import 'package:flutter_application_1/repository/person_repository.dart';
@@ -40,7 +42,48 @@ void main() {
     expect(store.isLoggedIn, isFalse);
   });
 
+  test('favorite ids uses unique url when available and fallback when empty', () {
+    const withUrl = Person(
+      name: 'Leia Organa',
+      height: '150',
+      mass: '49',
+      hairColor: 'brown',
+      skinColor: 'light',
+      eyeColor: 'brown',
+      birthYear: '19BBY',
+      gender: 'female',
+      homeWorld: 'https://swapi.dev/api/planets/2/',
+      films: <String>[],
+      species: <String>[],
+      vehicles: <String>[],
+      starships: <String>[],
+      url: 'https://swapi.dev/api/people/5/',
+    );
+
+    const withoutUrl = Person(
+      name: 'Leia Organa',
+      height: '150',
+      mass: '49',
+      hairColor: 'brown',
+      skinColor: 'light',
+      eyeColor: 'brown',
+      birthYear: '19BBY',
+      gender: 'female',
+      homeWorld: 'https://swapi.dev/api/planets/2/',
+      films: <String>[],
+      species: <String>[],
+      vehicles: <String>[],
+      starships: <String>[],
+      url: '',
+    );
+
+    expect(FavoriteIds.forPerson(withUrl), 'https://swapi.dev/api/people/5/');
+    expect(FavoriteIds.forPerson(withoutUrl), 'person:Leia Organa');
+  });
+
   test('favorite store persists favorites independently for each user', () async {
+    const leiaUrl = 'https://swapi.dev/api/people/5/';
+
     final authService = AuthService();
     await authService.doRegister('first@example.com', 'password');
     await authService.doLogin('first@example.com', 'password');
@@ -55,17 +98,17 @@ void main() {
       ),
     );
 
-    expect(await store.toggleFavorite('person:Leia'), isTrue);
-    expect(await store.checkFavorite('person:Leia'), isTrue);
+    expect(await store.toggleFavorite(leiaUrl), isTrue);
+    expect(await store.checkFavorite(leiaUrl), isTrue);
 
     await authService.doRegister('second@example.com', 'password');
     await authService.doLogin('second@example.com', 'password');
-    expect(await store.checkFavorite('person:Leia'), isFalse);
+    expect(await store.checkFavorite(leiaUrl), isFalse);
 
     await authService.doLogin('first@example.com', 'password');
-    expect(await store.checkFavorite('person:Leia'), isTrue);
+    expect(await store.checkFavorite(leiaUrl), isTrue);
     store.clear();
     expect(store.favoriteStatus, isEmpty);
-    expect(store.favoritePeople, isEmpty);  
+    expect(store.favoritePeople, isEmpty);
   });
 }

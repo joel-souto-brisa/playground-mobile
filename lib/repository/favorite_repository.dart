@@ -1,3 +1,4 @@
+import 'package:flutter_application_1/core/favorite_ids.dart';
 import 'package:flutter_application_1/models/favorite_items.dart';
 import 'package:flutter_application_1/repository/films_repository.dart';
 import 'package:flutter_application_1/repository/person_repository.dart';
@@ -30,13 +31,13 @@ class FavoriteRepository {
     return FavoriteItems(
       ids: favoriteIds,
       people: people
-          .where((person) => favoriteIds.contains('person:${person.name}'))
+          .where((person) => favoriteIds.contains(FavoriteIds.forPerson(person)))
           .toList(),
       planets: planets
-          .where((planet) => favoriteIds.contains('planet:${planet.name}'))
+          .where((planet) => favoriteIds.contains(FavoriteIds.forPlanet(planet)))
           .toList(),
       films: films
-          .where((film) => favoriteIds.contains('film:${film.episodeId}'))
+          .where((film) => favoriteIds.contains(FavoriteIds.forFilm(film)))
           .toList(),
     );
   }

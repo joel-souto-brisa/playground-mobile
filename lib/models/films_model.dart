@@ -11,6 +11,7 @@ class Film {
     required this.starships,
     required this.vehicles,
     required this.species,
+    required this.url,
   });
 
   final String title;
@@ -24,6 +25,7 @@ class Film {
   final List<String> starships;
   final List<String> vehicles;
   final List<String> species;
+  final String url;
 
   factory Film.fromJson(Map<String, dynamic> json) {
     return Film(
@@ -38,6 +40,7 @@ class Film {
       starships: List<String>.from(json['starships'] as List),
       vehicles: List<String>.from(json['vehicles'] as List),
       species: List<String>.from(json['species'] as List),
+      url: (json['url'] as String?) ?? '',
     );
   }
 
@@ -54,6 +57,7 @@ class Film {
       'starships': starships,
       'vehicles': vehicles,
       'species': species,
+      'url': url,
     };
   }
 }

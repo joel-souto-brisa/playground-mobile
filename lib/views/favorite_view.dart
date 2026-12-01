@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/core/favorite_ids.dart';
 import 'package:flutter_application_1/stores/favorite_store.dart';
 import 'package:flutter_application_1/widgets/galactic_header.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -114,7 +115,7 @@ class FavoriteView extends StatelessWidget {
                               color: Color(0xFFFFD54F),
                             ),
                             onPressed: () =>
-                                store.removeFavorite('person:${person.name}'),
+                                store.removeFavorite(FavoriteIds.forPerson(person)),
                           ),
                         ),
                       ),
@@ -146,7 +147,7 @@ class FavoriteView extends StatelessWidget {
                               color: Color(0xFFFFD54F),
                             ),
                             onPressed: () =>
-                                store.removeFavorite('planet:${planet.name}'),
+                                store.removeFavorite(FavoriteIds.forPlanet(planet)),
                           ),
                         ),
                       ),
@@ -178,7 +179,7 @@ class FavoriteView extends StatelessWidget {
                               color: Color(0xFFFFD54F),
                             ),
                             onPressed: () =>
-                                store.removeFavorite('film:${film.episodeId}'),
+                                store.removeFavorite(FavoriteIds.forFilm(film)),
                           ),
                         ),
                       ),
