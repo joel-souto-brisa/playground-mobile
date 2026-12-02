@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/core/favorite_ids.dart';
 import 'package:flutter_application_1/core/injection.dart';
 import 'package:flutter_application_1/stores/person_store.dart';
 import 'package:flutter_application_1/widgets/favorite_button.dart';
@@ -123,6 +124,7 @@ class _PersonViewState extends State<PersonView> {
                       itemCount: items.length,
                       itemBuilder: (context, index) {
                         final person = items[index];
+                        final favoriteId = FavoriteIds.forPerson(person); 
 
                         return Card(
                           clipBehavior: Clip.antiAlias,
@@ -157,8 +159,8 @@ class _PersonViewState extends State<PersonView> {
                                       ),
                                     ),
                                     FavoriteButton(
-                                      key: ValueKey('person:${person.name}'),
-                                      itemId: 'person:${person.name}',
+                                      key: ValueKey(favoriteId),
+                                      itemId: favoriteId,
                                     ),
                                   ],
                                 ),

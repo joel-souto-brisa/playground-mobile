@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/core/favorite_ids.dart';
 import 'package:flutter_application_1/core/injection.dart';
 import 'package:flutter_application_1/stores/planet_store.dart';
 import 'package:flutter_application_1/widgets/favorite_button.dart';
@@ -123,6 +124,7 @@ class _PlanetViewState extends State<PlanetView> {
                       itemCount: items.length,
                       itemBuilder: (context, index) {
                         final planet = items[index];
+                        final favoriteId = FavoriteIds.forPlanet(planet);
 
                         return Card(
                           clipBehavior: Clip.antiAlias,
@@ -157,8 +159,8 @@ class _PlanetViewState extends State<PlanetView> {
                                       ),
                                     ),
                                     FavoriteButton(
-                                      key: ValueKey('planet:${planet.name}'),
-                                      itemId: 'planet:${planet.name}',
+                                      key: ValueKey(favoriteId),
+                                      itemId: favoriteId,
                                     ),
                                   ],
                                 ),

@@ -34,7 +34,10 @@ void setupDependencies() {
 
   getIt.registerLazySingleton<AuthService>(() => AuthService());
   getIt.registerLazySingleton<AuthStore>(
-    () => AuthStore(getIt<AuthService>()),
+    () => AuthStore(
+      getIt<AuthService>(),
+      onLogout: () => getIt<FavoriteStore>().clear(),
+    ),
   );
 
   getIt.registerLazySingleton<FavoriteService>(

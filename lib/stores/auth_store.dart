@@ -1,14 +1,22 @@
+import 'dart:async';
+
 import 'package:flutter_application_1/service/auth_service.dart';
 import 'package:mobx/mobx.dart';
 
 part 'auth_store.g.dart';
 
-class AuthStore = _AuthStore with _$AuthStore;
+class AuthStore extends _AuthStore with _$AuthStore {
+  AuthStore(
+    super._authService, 
+    {super.onLogout}
+  );
+}
 
 abstract class _AuthStore with Store {
-  _AuthStore(this._authService);
+  _AuthStore(this._authService, {this.onLogout});
 
   final AuthService _authService;
+  final FutureOr<void> Function()? onLogout;
 
   @observable
   bool isLoading = false;
@@ -73,6 +81,7 @@ abstract class _AuthStore with Store {
     try {
       await _authService.logout();
       isLoggedIn = false;
+      await onLogout?.call();
       return true;
     } on Exception catch (error) {
       errorMessage = _messageFrom(error);

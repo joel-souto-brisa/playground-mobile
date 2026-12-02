@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/core/favorite_ids.dart';
 import 'package:flutter_application_1/core/injection.dart';
 import 'package:flutter_application_1/stores/films_store.dart';
 import 'package:flutter_application_1/widgets/favorite_button.dart';
@@ -118,6 +119,7 @@ class _FilmsViewState extends State<FilmsView> {
                       separatorBuilder: (context, index) => const SizedBox(height: 8),
                       itemBuilder: (context, index) {
                         final film = items[index];
+                        final favoriteId = FavoriteIds.forFilm(film);
 
                         return Card(
                           clipBehavior: Clip.antiAlias,
@@ -141,8 +143,8 @@ class _FilmsViewState extends State<FilmsView> {
                             ),
                             isThreeLine: true,
                             trailing: FavoriteButton(
-                              key: ValueKey('film:${film.episodeId}'),
-                              itemId: 'film:${film.episodeId}',
+                              key: ValueKey(favoriteId),
+                              itemId: favoriteId,
                             ),
                           ),
                         );
