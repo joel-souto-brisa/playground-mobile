@@ -1,4 +1,3 @@
-// import '../models/films_model.dart'; // model import removed
 import 'api_client.dart';
 
 class FilmsService {
@@ -6,18 +5,15 @@ class FilmsService {
 
   final ApiClient _apiClient;
 
-  Future<List<dynamic>> getFilms() async {
-    final response = await _apiClient.dio.get<Map<String, dynamic>>(
+  Future<List> getFilms() async {
+    final data = await _apiClient.getMap(
       "films/",
     );
 
-    final data = response.data;
-    if (data == null || data["results"] is! List){
+    if (data is! Map || data["results"] is! List){
       throw const FormatException("Resposta inválida ao buscar filmes");
     }
 
-    final results = data["results"] as List<dynamic>;
-
-    return results;
+    return data['results'] as List;
   }
 }

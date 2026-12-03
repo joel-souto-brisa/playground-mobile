@@ -1,4 +1,3 @@
-// import '../models/planet_model.dart'; // model import removed
 import 'api_client.dart';
 
 class PlanetService {
@@ -8,17 +7,14 @@ class PlanetService {
 
 
   Future<List<dynamic>> getPlanets() async {
-    final response = await _apiClient.dio.get<Map<String, dynamic>>(
+    final data = await _apiClient.getMap(
       "planets/",
       );
 
-      final data = response.data;
-      if (data == null || data["results"] is! List) {
+      if (data is! Map || data["results"] is! List) {
         throw const FormatException('Resposta inválida ao buscar planetas.');
       }
 
-      final results = data['results'] as List<dynamic>;
-
-      return results;
+      return data['results'] as List;
   }
 }

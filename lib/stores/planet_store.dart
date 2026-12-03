@@ -1,4 +1,4 @@
-import 'package:dio/dio.dart';
+import 'package:flutter_application_1/core/api_exception.dart';
 import 'package:mobx/mobx.dart';
 
 import 'package:flutter_application_1/models/planet_model.dart';
@@ -49,8 +49,8 @@ abstract class _PlanetStore with Store {
 
     try {
       planets = await _planetRepository.getPlanets(refresh: refresh);
-    } on DioException catch (error) {
-      errorMessage = error.message ?? 'Erro ao consultar a API';
+    } on ApiException catch (error) {
+      errorMessage = error.message;
     } on FormatException catch (error) {
       errorMessage = error.message;
     } finally {

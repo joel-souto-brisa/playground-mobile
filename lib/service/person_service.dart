@@ -1,4 +1,3 @@
-// import 'package:flutter_application_1/models/person_model.dart'; // model import removed
 import 'package:flutter_application_1/service/api_client.dart';
 
 class PersonService {
@@ -8,17 +7,14 @@ class PersonService {
 
   
   Future<List<dynamic>> getPerson() async {
-    final response = await _apiClient.dio.get<Map<String, dynamic>>(
+    final data = await _apiClient.getMap(
       "people/"
     );
 
-    final data = response.data;
-    if (data == null || data["results"] is! List){
+    if (data is! Map || data["results"] is! List){
       throw const FormatException("Resposta inválida ao buscar pessoas");
     }
 
-    final results = data["results"] as List<dynamic>;
-
-    return results;
+    return data["results"] as List;
   }
 }

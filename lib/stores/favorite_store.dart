@@ -1,4 +1,4 @@
-import 'package:dio/dio.dart';
+import 'package:flutter_application_1/core/api_exception.dart';
 import 'package:flutter_application_1/core/favorite_ids.dart';
 import 'package:flutter_application_1/models/films_model.dart';
 import 'package:flutter_application_1/models/person_model.dart';
@@ -47,8 +47,8 @@ abstract class _FavoriteStore with Store {
       favoritePeople = items.people;
       favoritePlanets = items.planets;
       favoriteFilms = items.films;
-    } on DioException catch (error) {
-      errorMessage = error.message ?? 'Erro ao consultar a API.';
+    } on ApiException catch (error) {
+      errorMessage = error.message;
     } on FormatException catch (error) {
       errorMessage = error.message;
     } on Exception catch (error) {
